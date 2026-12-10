@@ -3,27 +3,27 @@ $ErrorActionPreference = "Continue"
 $PsDir = $PSScriptRoot
 $K6Dir = Split-Path -Parent $PsDir
 $OutDir = Join-Path $K6Dir "results"
-$Iteration = "r6"
+$Iteration = "r0"
 
 $Targets = @(
     @{
         Name      = "azure-fn"
-        BaseUrl   = "https://fn-api-benchmark-neu-gggbhfatahfbftck.northeurope-01.azurewebsites.net"
+        BaseUrl   = ""
         ApiPrefix = "/api"
     },
     @{
         Name      = "aws-lambda"
-        BaseUrl   = "https://rs6ufva73ib7yof6ooahiwuq3e0wwjqf.lambda-url.eu-central-1.on.aws"
+        BaseUrl   = ""
         ApiPrefix = ""
     },
     @{
         Name      = "aws-fargate"
-        BaseUrl   = "http://3.64.58.47:8080"
+        BaseUrl   = ""
         ApiPrefix = ""
     },
     @{
         Name      = "azure-ca"
-        BaseUrl   = "https://ca-api-benchmarrk.agreeableglacier-d91f5844.northeurope.azurecontainerapps.io"
+        BaseUrl   = ""
         ApiPrefix = ""
     }
 )

@@ -1,4 +1,4 @@
-$workspaceId = "e27d1254-f03d-452a-951c-be75f922ff1f"
+$workspaceId = ""
 $step = [timespan]::FromMinutes(1)
 
 function Export-LawRange {
@@ -63,19 +63,19 @@ Export-LawRange `
     -QueryTemplate "AppRequests | where TimeGenerated between (datetime(__T0__) .. datetime(__T1__)) | order by TimeGenerated asc" `
     -StartUtc $fnStart `
     -EndUtc $fnEnd `
-    -OutCsv "azure-fn-requests-r6.csv"
+    -OutCsv "azure-fn-requests-r0.csv"
 
 Export-LawRange `
     -QueryTemplate "AppTraces | where TimeGenerated between (datetime(__T0__) .. datetime(__T1__)) | project TimeGenerated, Message, SeverityLevel, OperationId, Properties | order by TimeGenerated asc" `
     -StartUtc $fnStart `
     -EndUtc $fnEnd `
-    -OutCsv "azure-fn-traces-r6.csv"
+    -OutCsv "azure-fn-traces-r0.csv"
 
 Export-LawRange `
     -QueryTemplate "FunctionAppLogs | where TimeGenerated between (datetime(__T0__) .. datetime(__T1__)) | order by TimeGenerated asc" `
     -StartUtc $fnStart `
     -EndUtc $fnEnd `
-    -OutCsv "azure-fn-logs-r6.csv"
+    -OutCsv "azure-fn-logs-r0.csv"
 
 $caStart = [datetimeoffset]"2026-12-09T20:53:40Z"
 $caEnd = [datetimeoffset]"2026-12-09T21:16:04Z"
@@ -84,4 +84,4 @@ Export-LawRange `
     -QueryTemplate "union ContainerAppConsoleLogs_CL, ContainerAppSystemLogs_CL | where TimeGenerated between (datetime(__T0__) .. datetime(__T1__)) | order by TimeGenerated asc" `
     -StartUtc $caStart `
     -EndUtc $caEnd `
-    -OutCsv "azure-ca-logs-r6.csv"
+    -OutCsv "azure-ca-logs-r0.csv"
