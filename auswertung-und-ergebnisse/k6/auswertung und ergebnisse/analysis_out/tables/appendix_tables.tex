@@ -1,0 +1,96 @@
+% Automatisch erzeugte Tabellen für Anhang / Kapitel 4
+
+\begin{table}
+\caption{Aggregierte k6-Kennzahlen je Plattform und Szenario}
+\label{tab:summary_runs}
+\begin{tabular}{lllrrrrrrrrrrrrrr}
+\toprule
+platform & platform_label & scenario & rps_mean & rps_median & error_rate_pct_mean & error_rate_pct_median & rate_429_pct_mean & rate_429_pct_median & rate_5xx_pct_mean & rate_5xx_pct_median & p50_ms_mean & p50_ms_median & p95_ms_mean & p95_ms_median & p99_ms_mean & p99_ms_median \\
+\midrule
+aws-lambda & AWS Lambda & ramp-up & 144.85 & 144.79 & 60.47 & 60.48 & 60.47 & 60.48 & 0.00 & 0.00 & 24.76 & 24.37 & 43.28 & 37.24 & 75.74 & 56.59 \\
+aws-lambda & AWS Lambda & soak & 148.17 & 148.23 & 62.98 & 62.98 & 62.98 & 62.98 & 0.00 & 0.00 & 24.38 & 24.01 & 41.53 & 35.15 & 55.80 & 52.58 \\
+aws-lambda & AWS Lambda & spike & 117.82 & 118.53 & 59.42 & 59.38 & 59.42 & 59.38 & 0.00 & 0.00 & 24.72 & 24.49 & 42.90 & 40.85 & 57.37 & 59.67 \\
+aws-fargate & AWS Fargate & ramp-up & 123.07 & 127.97 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 21.86 & 22.22 & 44.32 & 44.76 & 110.36 & 122.81 \\
+aws-fargate & AWS Fargate & soak & 142.90 & 145.44 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 23.20 & 23.48 & 45.11 & 43.97 & 104.26 & 105.21 \\
+aws-fargate & AWS Fargate & spike & 70.75 & 75.11 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 20.31 & 20.94 & 49.11 & 48.04 & 129.84 & 150.79 \\
+azure-fn & Azure Function App & ramp-up & 133.20 & 134.70 & 7.27 & 6.42 & 0.00 & 0.00 & 7.27 & 6.42 & 54.33 & 47.90 & 1130.22 & 163.16 & 1373.60 & 593.85 \\
+azure-fn & Azure Function App & soak & 138.88 & 140.66 & 5.65 & 4.34 & 0.00 & 0.00 & 5.65 & 4.34 & 50.24 & 48.87 & 183.56 & 129.53 & 345.21 & 209.13 \\
+azure-fn & Azure Function App & spike & 78.75 & 74.23 & 8.58 & 8.23 & 0.00 & 0.00 & 8.58 & 8.23 & 50.81 & 48.28 & 194.41 & 163.43 & 338.55 & 250.04 \\
+azure-ca & Azure Container App & ramp-up & 127.84 & 131.09 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 39.33 & 39.53 & 54.10 & 53.87 & 92.80 & 91.98 \\
+azure-ca & Azure Container App & soak & 137.28 & 140.64 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 39.13 & 39.12 & 52.07 & 50.33 & 68.57 & 65.64 \\
+azure-ca & Azure Container App & spike & 69.08 & 67.33 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 38.50 & 38.42 & 57.97 & 54.28 & 164.79 & 100.84 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}
+\caption{Abgleich von k6-Requests und Backend-Logs je Run}
+\label{tab:request_vs_logs}
+\begin{tabular}{llllrrr}
+\toprule
+run & platform & platform_label & scenario & k6_requests & backend_completed_logs & delta_k6_minus_logs \\
+\midrule
+r2 & aws-lambda & AWS Lambda & ramp-up & 56795 & 22306 & 34489 \\
+r2 & aws-lambda & AWS Lambda & soak & 135780 & 49562 & 86218 \\
+r2 & aws-lambda & AWS Lambda & spike & 8524 & 3427 & 5097 \\
+r2 & aws-fargate & AWS Fargate & ramp-up & 52902 & 51540 & 1362 \\
+r2 & aws-fargate & AWS Fargate & soak & 132414 & 132414 & 0 \\
+r2 & aws-fargate & AWS Fargate & spike & 5403 & 5402 & 1 \\
+r2 & azure-fn & Azure Function App & ramp-up & 52719 & 78674 & -25955 \\
+r2 & azure-fn & Azure Function App & soak & 127137 & 177170 & -50033 \\
+r2 & azure-fn & Azure Function App & spike & 6170 & 8095 & -1925 \\
+r2 & azure-ca & Azure Container App & ramp-up & 49691 & 0 & 49691 \\
+r2 & azure-ca & Azure Container App & soak & 114447 & 0 & 114447 \\
+r2 & azure-ca & Azure Container App & spike & 5226 & 0 & 5226 \\
+r3 & aws-lambda & AWS Lambda & ramp-up & 57157 & 22754 & 34403 \\
+r3 & aws-lambda & AWS Lambda & soak & 135125 & 50725 & 84400 \\
+r3 & aws-lambda & AWS Lambda & spike & 8447 & 3457 & 4990 \\
+r3 & aws-fargate & AWS Fargate & ramp-up & 41911 & 40498 & 1413 \\
+r3 & aws-fargate & AWS Fargate & soak & 130885 & 130885 & 0 \\
+r3 & aws-fargate & AWS Fargate & spike & 4229 & 4229 & 0 \\
+r3 & azure-fn & Azure Function App & ramp-up & 53444 & 87579 & -34135 \\
+r3 & azure-fn & Azure Function App & soak & 123943 & 172545 & -48602 \\
+r3 & azure-fn & Azure Function App & spike & 4775 & 6920 & -2145 \\
+r3 & azure-ca & Azure Container App & ramp-up & 52364 & 0 & 52364 \\
+r3 & azure-ca & Azure Container App & soak & 133960 & 0 & 133960 \\
+r3 & azure-ca & Azure Container App & spike & 6044 & 0 & 6044 \\
+r4 & aws-lambda & AWS Lambda & ramp-up & 55664 & 21993 & 33671 \\
+r4 & aws-lambda & AWS Lambda & soak & 131449 & 48958 & 82491 \\
+r4 & aws-lambda & AWS Lambda & spike & 8398 & 3411 & 4987 \\
+r4 & aws-fargate & AWS Fargate & ramp-up & 43920 & 42517 & 1403 \\
+r4 & aws-fargate & AWS Fargate & soak & 124812 & 124812 & 0 \\
+r4 & aws-fargate & AWS Fargate & spike & 5420 & 5400 & 20 \\
+r4 & azure-fn & Azure Function App & ramp-up & 51856 & 83559 & -31703 \\
+r4 & azure-fn & Azure Function App & soak & 114552 & 162711 & -48159 \\
+r4 & azure-fn & Azure Function App & spike & 7143 & 9271 & -2128 \\
+r4 & azure-ca & Azure Container App & ramp-up & 46632 & 0 & 46632 \\
+r4 & azure-ca & Azure Container App & soak & 132743 & 0 & 132743 \\
+r4 & azure-ca & Azure Container App & spike & 4454 & 0 & 4454 \\
+r5 & aws-lambda & AWS Lambda & ramp-up & 56282 & 22133 & 34149 \\
+r5 & aws-lambda & AWS Lambda & soak & 133382 & 49059 & 84323 \\
+r5 & aws-lambda & AWS Lambda & spike & 8200 & 3306 & 4894 \\
+r5 & aws-fargate & AWS Fargate & ramp-up & 49820 & 48581 & 1239 \\
+r5 & aws-fargate & AWS Fargate & soak & 132301 & 132301 & 0 \\
+r5 & aws-fargate & AWS Fargate & spike & 4648 & 4648 & 0 \\
+r5 & azure-fn & Azure Function App & ramp-up & 54942 & 88012 & -33070 \\
+r5 & azure-fn & Azure Function App & soak & 131488 & 184600 & -53112 \\
+r5 & azure-fn & Azure Function App & spike & 5203 & 7166 & -1963 \\
+r5 & azure-ca & Azure Container App & ramp-up & 47604 & 0 & 47604 \\
+r5 & azure-ca & Azure Container App & soak & 109898 & 0 & 109898 \\
+r5 & azure-ca & Azure Container App & spike & 4728 & 0 & 4728 \\
+r6 & aws-lambda & AWS Lambda & ramp-up & 55339 & 21947 & 33392 \\
+r6 & aws-lambda & AWS Lambda & soak & 130910 & 48465 & 82445 \\
+r6 & aws-lambda & AWS Lambda & spike & 8115 & 3315 & 4800 \\
+r6 & aws-fargate & AWS Fargate & ramp-up & 51000 & 49663 & 1337 \\
+r6 & aws-fargate & AWS Fargate & soak & 122563 & 122563 & 0 \\
+r6 & aws-fargate & AWS Fargate & spike & 5231 & 5231 & 0 \\
+r6 & azure-fn & Azure Function App & ramp-up & 47973 & 77217 & -29244 \\
+r6 & azure-fn & Azure Function App & soak & 128566 & 181492 & -52926 \\
+r6 & azure-fn & Azure Function App & spike & 4765 & 6263 & -1498 \\
+r6 & azure-ca & Azure Container App & ramp-up & 35879 & 0 & 35879 \\
+r6 & azure-ca & Azure Container App & soak & 126559 & 0 & 126559 \\
+r6 & azure-ca & Azure Container App & spike & 3836 & 0 & 3836 \\
+\bottomrule
+\end{tabular}
+\end{table}
