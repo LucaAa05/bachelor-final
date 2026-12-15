@@ -1,5 +1,3 @@
-// Datei für die CaaS-Lösung(en)
-
 import express, { Request } from "express";
 import crypto from "node:crypto";
 import { handleCreateItem, handleGetItem, handleHealth } from "./handlers";

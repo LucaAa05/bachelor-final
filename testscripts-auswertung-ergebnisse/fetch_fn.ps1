@@ -1,6 +1,6 @@
-$appId = "57dd48ef-5f11-4e90-ab44-42ff453790a9"
-$start = [datetimeoffset]"2026-12-08T20:45:23Z"
-$end = [datetimeoffset]"2026-12-08T21:08:22Z"
+$appId = ""
+$start = [datetimeoffset]"YYYY-MM-DDT00:00:00Z"
+$end = [datetimeoffset]"YYYY-MM-DDT00:00:00Z"
 $step = [timespan]::FromMinutes(1)
 
 $token = az account get-access-token --resource "https://api.applicationinsights.io" --query accessToken -o tsv

@@ -1,5 +1,3 @@
-//Logger
-
 import { LogContext, LogLevel } from "./types";
 
 

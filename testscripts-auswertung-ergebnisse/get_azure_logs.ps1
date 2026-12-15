@@ -56,8 +56,8 @@ function Export-LawRange {
     Write-Host "FERTIG: $OutCsv ($($rowsList.Count) Zeilen)"
 }
 
-$fnStart = [datetimeoffset]"2026-12-09T19:44:13Z"
-$fnEnd = [datetimeoffset]"2026-12-09T20:07:03Z"
+$fnStart = [datetimeoffset]"YYYY-MM-DDT00:00:00Z"
+$fnEnd = [datetimeoffset]"YYYY-MM-DDT00:00:00Z"
 
 Export-LawRange `
     -QueryTemplate "AppRequests | where TimeGenerated between (datetime(__T0__) .. datetime(__T1__)) | order by TimeGenerated asc" `
@@ -77,8 +77,8 @@ Export-LawRange `
     -EndUtc $fnEnd `
     -OutCsv "azure-fn-logs-r0.csv"
 
-$caStart = [datetimeoffset]"2026-12-09T20:53:40Z"
-$caEnd = [datetimeoffset]"2026-12-09T21:16:04Z"
+$caStart = [datetimeoffset]"YYYY-MM-DDT00:00:00Z"
+$caEnd = [datetimeoffset]"YYYY-MM-DDT00:00:00Z"
 
 Export-LawRange `
     -QueryTemplate "union ContainerAppConsoleLogs_CL, ContainerAppSystemLogs_CL | where TimeGenerated between (datetime(__T0__) .. datetime(__T1__)) | order by TimeGenerated asc" `
